@@ -1,0 +1,29 @@
+import { products_api } from "@/api_factory/modules/products";
+import { useLoader } from "@/composables/core/useLoader";
+import { useCustomToast } from "@/composables/core/useCustomToast";
+
+export const useDeleteProduct = () => {
+  const loading = ref(false);
+  const { startLoading, stopLoading } = useLoader();
+  const { showToast } = useCustomToast();
+
+  const deleteProduct = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this product?")) return;
+    
+    loading.value = true;
+    startLoading("Deleting product...");
+    try {
+      const res: any = await products_api.deleteProduct(id);
+      if (res.type !== "ERROR") {
+        showToast("Product deleted successfully!", "success");
+        return true;
+      }
+    } finally {
+      loading.value = false;
+      stopLoading();
+    }
+    return false;
+  };
+
+  return { loading, deleteProduct };
+};

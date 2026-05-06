@@ -1,7 +1,5 @@
 <template>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <NuxtPage />
 </template>
 
 <script setup>
@@ -11,3 +9,9 @@ onMounted(() => {
   fetchUser()
 })
 </script>
+
+<style>
+body {
+    font-family: 'Onest', sans-serif;
+}
+</style>

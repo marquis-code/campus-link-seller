@@ -646,8 +646,8 @@ const _inlineRuntimeConfig = {
     }
   },
   "public": {
-    "apiBase": "http://localhost:3000/api",
-    "appUrl": "http://localhost:3002",
+    "apiBase": "https://campus-link-backend-hq.onrender.com/api",
+    "appUrl": "http://localhost:3003",
     "firebaseApiKey": "",
     "firebaseAuthDomain": "",
     "firebaseProjectId": "",
@@ -1150,22 +1150,7 @@ const plugins = [
   _GrfXBZARMKLWhyIyWDOOUMO_KulPeaQgnWoNhkF6zQw
 ];
 
-const assets = {
-  "/index.mjs": {
-    "type": "text/javascript; charset=utf-8",
-    "etag": "\"12149-tPh98h2dljrUUXBUH6mhzEB4mFo\"",
-    "mtime": "2026-05-05T08:39:08.099Z",
-    "size": 74057,
-    "path": "index.mjs"
-  },
-  "/index.mjs.map": {
-    "type": "application/json",
-    "etag": "\"459b0-wwH9+x+4ALnp9XVmwrp5ldmJ/LM\"",
-    "mtime": "2026-05-05T08:39:08.099Z",
-    "size": 285104,
-    "path": "index.mjs.map"
-  }
-};
+const assets = {};
 
 function readAsset (id) {
   const serverDir = dirname$1(fileURLToPath(globalThis._importMeta_.url));
