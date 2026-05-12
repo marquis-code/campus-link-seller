@@ -29,8 +29,8 @@
             <th 
               v-for="col in columns" 
               :key="col.key" 
-              class="px-6 py-3 text-xs font-medium text-gray-500 whitespace-nowrap"
-              :class="col.class"
+              class="text-xs font-medium text-gray-500 whitespace-nowrap"
+              :class="[col.class, compact ? 'px-4 py-2' : 'px-6 py-3']"
             >
               {{ col.label }}
             </th>
@@ -45,8 +45,8 @@
             <td 
               v-for="col in columns" 
               :key="col.key" 
-              class="px-6 py-4 text-sm whitespace-nowrap"
-              :class="col.class"
+              class="text-sm whitespace-nowrap"
+              :class="[col.class, compact ? 'px-4 py-2.5' : 'px-6 py-4']"
             >
               <slot :name="col.key" :item="item">
                 <span class="text-gray-700">{{ item[col.key] }}</span>
@@ -66,5 +66,6 @@ defineProps({
   loading: { type: Boolean, default: false },
   emptyTitle: { type: String, default: '' },
   emptyDescription: { type: String, default: '' },
+  compact: { type: Boolean, default: false },
 })
 </script>

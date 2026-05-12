@@ -38,7 +38,7 @@
               <p class="text-xs font-bold text-gray-400 mt-0.5">High-quality assets improve conversion</p>
             </div>
           </div>
-          <span class="px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-black text-gray-400">
+          <span class="px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 text-sm font-black text-gray-400">
             {{ previewImages.length }} / 5 Assets
           </span>
         </div>
@@ -65,7 +65,7 @@
                 class="aspect-square rounded-2xl border-2 border-dashed border-gray-100 flex flex-col items-center justify-center gap-3 text-gray-400 hover:border-black hover:text-black transition-all bg-white hover:bg-gray-50"
               >
                 <Plus class="w-8 h-8" />
-                <span class="text-[10px] font-black">Add Asset</span>
+                <span class="text-sm font-black">Add Asset</span>
               </button>
             </div>
           </div>
@@ -78,7 +78,7 @@
               <p class="text-base font-black text-gray-900 tracking-tight">Upload Media Assets</p>
               <p class="text-xs text-gray-400 mt-2 font-medium">Drag and drop or select files to begin</p>
             </div>
-            <p class="text-[10px] text-gray-300 font-bold">Recommended: 1080x1080px (Max 5MB)</p>
+            <p class="text-sm text-gray-300 font-bold">Recommended: 1080x1080px (Max 5MB)</p>
           </div>
           
           <input type="file" ref="fileInput" class="hidden" accept="image/*" multiple @change="handleImageUpload" />

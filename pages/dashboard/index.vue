@@ -145,7 +145,7 @@
           </div>
 
           <div v-if="products.length > 0" class="px-6 pb-6">
-            <NuxtLink to="/dashboard/products" class="block w-full py-5 rounded-2xl border border-gray-100 text-sm font-black text-gray-400 hover:bg-black hover:text-white transition-all text-center tracking-[0.2em]">
+            <NuxtLink to="/dashboard/products" class="block w-full py-5 rounded-2xl border border-gray-100 text-sm font-black text-gray-400 hover:bg-black hover:text-white transition-all text-center ">
               Inventory Manager
             </NuxtLink>
           </div>

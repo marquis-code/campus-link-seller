@@ -9,7 +9,7 @@
           </div>
           <div class="flex flex-col">
             <span class="text-xl font-bold tracking-tight text-dark-900 leading-none">CampusLink</span>
-            <span class="text-[10px] font-bold text-indigo-600 tracking-[0.2em] mt-1 uppercase">Seller Academy</span>
+            <span class="text-sm font-bold text-indigo-600  mt-1 uppercase">Seller Academy</span>
           </div>
         </NuxtLink>
         <div class="flex items-center gap-4">

@@ -10,14 +10,14 @@
           </div>
           <div class="flex flex-col">
             <span class="text-base font-black text-gray-900 tracking-tight leading-none">SellerHub</span>
-            <span class="text-[10px] font-bold text-gray-400 mt-1">CampusLink</span>
+            <span class="text-sm font-bold text-gray-400 mt-1">CampusLink</span>
           </div>
         </NuxtLink>
       </div>
 
       <!-- Navigation -->
       <nav class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
-        <p class="px-4 mb-4 text-[10px] font-bold text-gray-400 tracking-[0.2em]">Management</p>
+        <p class="px-4 mb-4 text-sm font-bold text-gray-400 ">Management</p>
         <NuxtLink 
           v-for="item in navItems" 
           :key="item.to" 
@@ -54,7 +54,7 @@
           </button>
           <div class="flex flex-col">
             <h2 class="text-sm font-black text-gray-900">{{ currentPageTitle }}</h2>
-            <p class="text-[10px] text-gray-400 font-bold mt-0.5">Welcome back, {{ user?.name?.split(' ')[0] }}</p>
+            <p class="text-sm text-gray-400 font-bold mt-0.5">Welcome back, {{ user?.name?.split(' ')[0] }}</p>
           </div>
         </div>
 
@@ -69,7 +69,7 @@
           <div class="flex items-center gap-4 pl-6 border-l border-gray-100">
             <div class="hidden sm:block text-right">
               <p class="text-sm font-black text-gray-900 leading-none">{{ user?.name || 'Seller' }}</p>
-              <p class="text-[10px] text-gray-400 font-bold mt-1">Store Manager</p>
+              <p class="text-sm text-gray-400 font-bold mt-1">Store Manager</p>
             </div>
             <div class="w-10 h-10 rounded-xl bg-gray-100 border border-gray-200 overflow-hidden">
               <img 

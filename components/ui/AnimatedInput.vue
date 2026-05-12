@@ -341,7 +341,7 @@
               </div>
               
               <div class="grid grid-cols-7 gap-1 mb-2">
-                <div v-for="d in weekDays" :key="d" class="text-center text-[10px] font-black text-gray-400 py-1">{{ d }}</div>
+                <div v-for="d in weekDays" :key="d" class="text-center text-sm font-black text-gray-400 py-1">{{ d }}</div>
               </div>
               <div class="grid grid-cols-7 gap-2">
                 <button 

@@ -9,7 +9,7 @@
           </div>
           <div class="flex flex-col">
             <span class="text-xl font-bold tracking-tight leading-none text-white">CampusLink</span>
-            <span class="text-[10px] font-bold text-indigo-400 tracking-[0.2em] mt-1 uppercase">Developers</span>
+            <span class="text-sm font-bold text-indigo-400  mt-1 uppercase">Developers</span>
           </div>
         </NuxtLink>
         <div class="flex items-center gap-4">
@@ -24,7 +24,7 @@
         <div class="mb-20 animate-fade-in-up">
           <div class="inline-flex items-center gap-3 px-4 py-2 bg-indigo-500/10 rounded-full border border-indigo-500/20 mb-8">
             <span class="flex h-2 w-2 rounded-full bg-indigo-400 animate-pulse"></span>
-            <span class="text-indigo-400 font-bold text-[10px] tracking-[0.2em] uppercase">v2.0 Beta Available</span>
+            <span class="text-indigo-400 font-bold text-sm  uppercase">v2.0 Beta Available</span>
           </div>
           <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">Build the future of <br /><span class="text-indigo-400">campus commerce.</span></h1>
           <p class="text-xl text-dark-400 font-medium max-w-2xl leading-relaxed mb-10">

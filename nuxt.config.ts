@@ -47,6 +47,7 @@ export default defineNuxtConfig({
       firebaseStorageBucket: process.env.VITE_FIREBASE_STORAGE_BUCKET,
       firebaseMessagingSenderId: process.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
       firebaseAppId: process.env.VITE_FIREBASE_APP_ID,
+      paystackPublicKey: process.env.VITE_PAYSTACK_PUBLIC_KEY || 'pk_test_d2d63f972037996c56857140f808799981881881', // Fallback or from env
     },
   },
   imports: {

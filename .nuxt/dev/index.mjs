@@ -653,7 +653,8 @@ const _inlineRuntimeConfig = {
     "firebaseProjectId": "",
     "firebaseStorageBucket": "",
     "firebaseMessagingSenderId": "",
-    "firebaseAppId": ""
+    "firebaseAppId": "",
+    "paystackPublicKey": "pk_test_d2d63f972037996c56857140f808799981881881"
   }
 };
 const envOptions = {

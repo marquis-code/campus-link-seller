@@ -63,11 +63,11 @@
           <h3 class="text-sm font-bold text-gray-900 mb-6 tracking-tight">Quick Statistics</h3>
           <div class="grid grid-cols-2 gap-6">
             <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100">
-              <p class="text-[10px] tracking-widest text-blue-600 font-black mb-1">Total Sales</p>
+              <p class="text-sm tracking-widest text-blue-600 font-black mb-1">Total Sales</p>
               <p class="text-2xl font-black text-blue-900">{{ product.totalSales || 0 }}</p>
             </div>
             <div class="p-4 rounded-2xl bg-purple-50/50 border border-purple-100">
-              <p class="text-[10px] tracking-widest text-purple-600 font-black mb-1">Status</p>
+              <p class="text-sm tracking-widest text-purple-600 font-black mb-1">Status</p>
               <div class="mt-1">
                 <StatusBadge :status="product.status" />
               </div>

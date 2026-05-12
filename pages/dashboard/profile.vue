@@ -13,7 +13,7 @@
       </div>
       <div class="flex items-center gap-3 bg-white px-5 py-2.5 rounded-2xl border border-gray-100">
         <div class="w-2 h-2 rounded-full" :class="user?.isActive ? 'bg-green-500' : 'bg-red-500'"></div>
-        <span class="text-[10px] font-black text-gray-400 tracking-widest">{{ user?.isActive ? 'Active' : 'Inactive' }}</span>
+        <span class="text-sm font-black text-gray-400 tracking-widest">{{ user?.isActive ? 'Active' : 'Inactive' }}</span>
       </div>
     </div>
 
@@ -39,16 +39,16 @@
             </div>
             <h3 class="text-xl font-black text-gray-900 mt-4 tracking-tight">{{ user?.name }}</h3>
             <div class="flex items-center justify-center gap-2 mt-1">
-              <span class="text-[10px] font-bold text-gray-400 px-2 py-0.5 border border-gray-100 rounded-lg bg-gray-50">Verified Merchant</span>
+              <span class="text-sm font-bold text-gray-400 px-2 py-0.5 border border-gray-100 rounded-lg bg-gray-50">Verified Merchant</span>
             </div>
 
             <div class="mt-8 pt-6 border-t border-gray-50 grid grid-cols-2 gap-4">
               <div class="text-center p-3 rounded-2xl bg-gray-50/50">
-                <p class="text-[10px] text-gray-400 font-bold">Since</p>
+                <p class="text-sm text-gray-400 font-bold">Since</p>
                 <p class="text-sm font-black text-gray-900 mt-1">{{ formatDate(user?.createdAt) }}</p>
               </div>
               <div class="text-center p-3 rounded-2xl bg-gray-50/50">
-                <p class="text-[10px] text-gray-400 font-bold">Campus</p>
+                <p class="text-sm text-gray-400 font-bold">Campus</p>
                 <p class="text-sm font-black text-gray-900 mt-1 truncate">{{ user?.campus?.name || 'N/A' }}</p>
               </div>
             </div>
@@ -68,7 +68,7 @@
             Maintain account safety by periodically refreshing your access credentials.
           </p>
 
-          <button @click="showPasswordModal = true" class="w-full py-4 rounded-2xl border border-gray-100 text-[10px] font-black text-gray-400 hover:bg-black hover:text-white transition-all tracking-widest">
+          <button @click="showPasswordModal = true" class="w-full py-4 rounded-2xl border border-gray-100 text-sm font-black text-gray-400 hover:bg-black hover:text-white transition-all tracking-widest">
             Update Security Credentials
           </button>
         </div>
@@ -130,7 +130,7 @@
           <div class="pt-10 border-t border-gray-50 flex flex-col lg:flex-row items-center justify-between gap-6 mt-auto">
             <div class="flex items-center gap-3 text-gray-400 p-4 bg-gray-50 rounded-2xl border border-gray-100 max-w-lg">
               <AlertCircle class="w-5 h-5 text-amber-500 shrink-0" />
-              <span class="text-[10px] font-bold">Email and Campus associations are fixed. Please contact support for administrative transfers.</span>
+              <span class="text-sm font-bold">Email and Campus associations are fixed. Please contact support for administrative transfers.</span>
             </div>
             
             <div class="flex items-center gap-4 w-full lg:w-auto">

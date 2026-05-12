@@ -99,6 +99,7 @@ declare global {
   const useAttrs: typeof import('vue')['useAttrs']
   const useAuth: typeof import('../../composables/useAuth')['useAuth']
   const useChangePassword: typeof import('../../composables/modules/auth/useChangePassword')['useChangePassword']
+  const useChatActions: typeof import('../../composables/modules/chat/useChatActions')['useChatActions']
   const useChatState: typeof import('../../composables/modules/chat/useChatState')['useChatState']
   const useConfirmDialog: typeof import('../../composables/core/useConfirmDialog')['useConfirmDialog']
   const useCookie: typeof import('../../node_modules/nuxt/dist/app/composables/cookie')['useCookie']
@@ -109,6 +110,7 @@ declare global {
   const useDeleteProduct: typeof import('../../composables/modules/products/useDeleteProduct')['useDeleteProduct']
   const useError: typeof import('../../node_modules/nuxt/dist/app/composables/error')['useError']
   const useFetch: typeof import('../../node_modules/nuxt/dist/app/composables/fetch')['useFetch']
+  const useFetchBanks: typeof import('../../composables/modules/payments/useFetchBanks')['useFetchBanks']
   const useFetchCampuses: typeof import('../../composables/modules/products/useFetchCampuses')['useFetchCampuses']
   const useFetchCategories: typeof import('../../composables/modules/products/useFetchCategories')['useFetchCategories']
   const useFetchConversations: typeof import('../../composables/modules/chat/useFetchConversations')['useFetchConversations']
@@ -121,7 +123,9 @@ declare global {
   const useFetchProducts: typeof import('../../composables/modules/products/useFetchProducts')['useFetchProducts']
   const useFetchUser: typeof import('../../composables/modules/auth/useFetchUser')['useFetchUser']
   const useFetchWithdrawals: typeof import('../../composables/modules/withdrawals/useFetchWithdrawals')['useFetchWithdrawals']
+  const useFileUpload: typeof import('../../composables/core/useFileUpload')['useFileUpload']
   const useFirebase: typeof import('../../composables/core/useFirebase')['useFirebase']
+  const useGuestChat: typeof import('../../composables/modules/chat/useGuestChat')['useGuestChat']
   const useHead: typeof import('../../node_modules/@unhead/vue')['useHead']
   const useHeadSafe: typeof import('../../node_modules/@unhead/vue')['useHeadSafe']
   const useHydration: typeof import('../../node_modules/nuxt/dist/app/composables/hydrate')['useHydration']
@@ -191,6 +195,7 @@ declare global {
   const useUpdateProfile: typeof import('../../composables/modules/auth/useUpdateProfile')['useUpdateProfile']
   const useUploadImage: typeof import('../../composables/modules/products/useUploadImage')['useUploadImage']
   const useUser: typeof import('../../composables/modules/auth/user')['useUser']
+  const useWallet: typeof import('../../composables/modules/wallets/useWallet')['useWallet']
   const watch: typeof import('vue')['watch']
   const watchEffect: typeof import('vue')['watchEffect']
   const watchPostEffect: typeof import('vue')['watchPostEffect']
@@ -310,6 +315,7 @@ declare module 'vue' {
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
     readonly useAuth: UnwrapRef<typeof import('../../composables/useAuth')['useAuth']>
     readonly useChangePassword: UnwrapRef<typeof import('../../composables/modules/auth/useChangePassword')['useChangePassword']>
+    readonly useChatActions: UnwrapRef<typeof import('../../composables/modules/chat/useChatActions')['useChatActions']>
     readonly useChatState: UnwrapRef<typeof import('../../composables/modules/chat/useChatState')['useChatState']>
     readonly useConfirmDialog: UnwrapRef<typeof import('../../composables/core/useConfirmDialog')['useConfirmDialog']>
     readonly useCookie: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/cookie')['useCookie']>
@@ -320,6 +326,7 @@ declare module 'vue' {
     readonly useDeleteProduct: UnwrapRef<typeof import('../../composables/modules/products/useDeleteProduct')['useDeleteProduct']>
     readonly useError: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/error')['useError']>
     readonly useFetch: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/fetch')['useFetch']>
+    readonly useFetchBanks: UnwrapRef<typeof import('../../composables/modules/payments/useFetchBanks')['useFetchBanks']>
     readonly useFetchCampuses: UnwrapRef<typeof import('../../composables/modules/products/useFetchCampuses')['useFetchCampuses']>
     readonly useFetchCategories: UnwrapRef<typeof import('../../composables/modules/products/useFetchCategories')['useFetchCategories']>
     readonly useFetchConversations: UnwrapRef<typeof import('../../composables/modules/chat/useFetchConversations')['useFetchConversations']>
@@ -332,7 +339,9 @@ declare module 'vue' {
     readonly useFetchProducts: UnwrapRef<typeof import('../../composables/modules/products/useFetchProducts')['useFetchProducts']>
     readonly useFetchUser: UnwrapRef<typeof import('../../composables/modules/auth/useFetchUser')['useFetchUser']>
     readonly useFetchWithdrawals: UnwrapRef<typeof import('../../composables/modules/withdrawals/useFetchWithdrawals')['useFetchWithdrawals']>
+    readonly useFileUpload: UnwrapRef<typeof import('../../composables/core/useFileUpload')['useFileUpload']>
     readonly useFirebase: UnwrapRef<typeof import('../../composables/core/useFirebase')['useFirebase']>
+    readonly useGuestChat: UnwrapRef<typeof import('../../composables/modules/chat/useGuestChat')['useGuestChat']>
     readonly useHead: UnwrapRef<typeof import('../../node_modules/@unhead/vue')['useHead']>
     readonly useHeadSafe: UnwrapRef<typeof import('../../node_modules/@unhead/vue')['useHeadSafe']>
     readonly useHydration: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/hydrate')['useHydration']>
@@ -402,6 +411,7 @@ declare module 'vue' {
     readonly useUpdateProfile: UnwrapRef<typeof import('../../composables/modules/auth/useUpdateProfile')['useUpdateProfile']>
     readonly useUploadImage: UnwrapRef<typeof import('../../composables/modules/products/useUploadImage')['useUploadImage']>
     readonly useUser: UnwrapRef<typeof import('../../composables/modules/auth/user')['useUser']>
+    readonly useWallet: UnwrapRef<typeof import('../../composables/modules/wallets/useWallet')['useWallet']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchEffect: UnwrapRef<typeof import('vue')['watchEffect']>
     readonly watchPostEffect: UnwrapRef<typeof import('vue')['watchPostEffect']>

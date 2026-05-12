@@ -79,6 +79,8 @@ declare module 'nuxt/schema' {
    firebaseMessagingSenderId: string,
 
    firebaseAppId: string,
+
+   paystackPublicKey: string,
   }
 }
 declare module 'vue' {

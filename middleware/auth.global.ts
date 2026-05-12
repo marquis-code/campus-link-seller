@@ -1,4 +1,9 @@
 export default defineNuxtRouteMiddleware((to) => {
+  // Aggressive fix: Redirect referral links incorrectly pointing to the seller app
+  if (to.path.startsWith('/p/')) {
+    return navigateTo(`http://localhost:3002${to.fullPath}`, { external: true })
+  }
+
   const { token } = useUser()
   
   // Paths that are always public (like the landing page)
