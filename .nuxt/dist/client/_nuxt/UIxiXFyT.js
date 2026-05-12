@@ -1,0 +1,1 @@
+import{o as s,c as t,a0 as r}from"./L7BgHRly.js";const n={class:"min-h-screen bg-white text-gray-900 font-['Inter',sans-serif]"},l={__name:"full-screen",setup(a){return(e,o)=>(s(),t("div",n,[r(e.$slots,"default")]))}};export{l as default};

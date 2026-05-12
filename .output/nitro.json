@@ -1,6 +1,6 @@
 {
-  "date": "2026-05-11T11:08:18.567Z",
-  "preset": "node-server",
+  "date": "2026-05-12T23:09:47.069Z",
+  "preset": "static",
   "framework": {
     "name": "nuxt",
     "version": "3.15.4"
@@ -9,7 +9,7 @@
     "nitro": "2.13.4"
   },
   "commands": {
-    "preview": "node server/index.mjs"
+    "preview": "npx serve public"
   },
   "config": {}
 }

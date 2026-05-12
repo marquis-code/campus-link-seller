@@ -1,0 +1,1 @@
+@keyframes fade-in-up-bcfc18cf{0%{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes fade-in-bcfc18cf{0%{opacity:0}to{opacity:1}}.animate-fade-in-up[data-v-bcfc18cf]{animation:fade-in-up-bcfc18cf 1s cubic-bezier(.16,1,.3,1) forwards}.animate-fade-in[data-v-bcfc18cf]{animation:fade-in-bcfc18cf 1.5s ease-out forwards;animation-delay:.3s;opacity:0}
