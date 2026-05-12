@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss'],
-    css: ['~/assets/font/stylesheet.css', '~/assets/css/main.css'],
+  css: ['~/assets/font/stylesheet.css', '~/assets/css/main.css'],
   ssr: false,
   build: {
     transpile: ["lucide-vue-next"],
@@ -40,7 +40,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: process.env.VITE_BASE_URL || 'http://localhost:3000/api',
-      appUrl: process.env.APP_URL || 'http://localhost:3003',
+      appUrl: process.env.APP_URL || 'http://localhost:3001',
       firebaseApiKey: process.env.VITE_FIREBASE_API_KEY,
       firebaseAuthDomain: process.env.VITE_FIREBASE_AUTH_DOMAIN,
       firebaseProjectId: process.env.VITE_FIREBASE_PROJECT_ID,
@@ -58,7 +58,7 @@ export default defineNuxtConfig({
     ]
   },
   devServer: {
-    port: 3003,
+    port: 3001,
     host: 'localhost',
   },
 })

@@ -1,31 +1,26 @@
 <template>
-  <div class="mb-2 relative" v-bind="$attrs">
-    <div class="relative input-container">
-      <label 
-        :for="inputId"
-        :class="[
-          'absolute transition-all duration-300 ease-in-out pointer-events-none z-10',
-          isFocused || modelValue ? 
-            'text-xs text-gray-500 left-3 top-2' : 
-            `text-base text-gray-500 left-3 ${type === 'textarea' ? 'top-4' : 'top-1/2 transform -translate-y-1/2'}`
-        ]"
-      >
-        {{ label }}
-      </label>
-      
+  <div class="mb-2" v-bind="$attrs">
+    <label 
+      v-if="label"
+      :for="inputId"
+      class="block text-sm font-bold text-gray-700 mb-2 tracking-tight"
+    >
+      {{ label }}
+    </label>
+
+    <div class="relative">
       <textarea
         v-if="type === 'textarea'"
         :id="inputId"
         :value="modelValue"
-        :placeholder="isFocused || modelValue ? placeholder : ''"
+        :placeholder="placeholder"
         :disabled="disabled"
         :readonly="readonly"
         :rows="rows"
         :class="[
-          'w-full py-3 pt-6 px-3 bg-white border border-gray-300 focus:outline-none focus:ring-1 focus:ring-[#033958] focus:border-[#033958] transition-all duration-300 resize-none',
-          roundedClasses,
-          disabled ? 'opacity-50 cursor-not-allowed' : '',
-          (hasError || (errorMessage && showError)) ? 'border ring-red-500 border-red-500' : ''
+          'w-full py-3 px-4 bg-white border rounded-xl focus:outline-none focus:border-black transition-all text-sm resize-none font-medium',
+          disabled ? 'opacity-50 cursor-not-allowed bg-gray-50' : '',
+          (hasError || (errorMessage && showError)) ? 'border-red-400 ring-1 ring-red-400' : 'border-gray-200 text-gray-900 hover:border-gray-300'
         ]"
         @input="handleInput"
         @focus="handleFocus"
@@ -38,16 +33,16 @@
         ref="inputRef"
         :type="computedType" 
         :value="displayValue"
-        :placeholder="isFocused || modelValue ? placeholder : ''"
+        :placeholder="placeholder"
         :disabled="disabled"
         :readonly="readonly || type === 'date' || type === 'time' || type === 'datetime-local'"
         :autocomplete="autocomplete"
         :class="[
-          'w-full py-3 pt-6 px-3 bg-white border border-gray-300 focus:outline-none focus:ring-[0.5px] focus:ring-[#033958] focus:border-[#033958] transition-all duration-300',
-          roundedClasses,
-          disabled ? 'opacity-50 cursor-not-allowed' : '',
+          'w-full py-3 bg-white border rounded-xl focus:outline-none focus:border-black transition-all text-sm font-medium',
+          type === 'password' ? 'pl-4 pr-12' : 'px-4',
+          disabled ? 'opacity-50 cursor-not-allowed bg-gray-50' : '',
           (type === 'date' || type === 'time' || type === 'datetime-local') ? 'cursor-pointer' : '',
-          (hasError || (errorMessage && showError)) ? 'border ring-red-500 border-red-500' : ''
+          (hasError || (errorMessage && showError)) ? 'border-red-400 ring-1 ring-red-400' : 'border-gray-200 text-gray-900 hover:border-gray-300'
         ]"
         @input="handleInput"
         @focus="handleFocus"
@@ -59,28 +54,22 @@
         v-if="type === 'password'"
         type="button" 
         @click="togglePasswordVisibility" 
-        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors z-20"
+        class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors z-20"
       >
-        <svg v-if="showPassword" width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
-          <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
-        </svg>
-        <svg v-else width="18" height="18" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clip-rule="evenodd"/>
-          <path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z"/>
-        </svg>
+        <EyeOff v-if="showPassword" class="w-5 h-5" />
+        <Eye v-else class="w-5 h-5" />
       </button>
       
       <div 
         v-if="$slots.right && type !== 'password' && type !== 'date' && type !== 'time' && type !== 'datetime-local'" 
-        class="absolute right-3 top-1/2 transform -translate-y-1/2 z-20"
+        class="absolute right-4 top-1/2 -translate-y-1/2 z-20"
       >
         <slot name="right" />
       </div>
     </div>
     
     <Transition name="slide-fade">
-      <p v-if="errorMessage && showError" class="text-xs text-red-500 mt-1 ml-3">
+      <p v-if="errorMessage && showError" class="text-xs font-bold text-red-500 mt-2 ml-1">
         {{ errorMessage }}
       </p>
     </Transition>
@@ -91,67 +80,61 @@
     <Transition name="picker-fade">
       <div 
         v-if="showDatePicker"
-        class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
         @click="closeDatePicker"
       >
         <div 
-          class="bg-white rounded-[2rem] shadow-2xl w-full max-w-[340px] overflow-hidden transform border border-gray-100"
+          class="bg-white rounded-3xl w-full max-w-xs overflow-hidden transform border border-gray-100 shadow-2xl"
           @click.stop
         >
-          <!-- Compact Header -->
-          <div class="bg-gray-900 p-6 text-white text-center">
-            <h3 class="text-[10px]  uppercase  opacity-60 mb-1">Select Schedule</h3>
-            <p class="text-lg  tracking-tight">
-              {{ selectedDate ? formatDateDisplay(selectedDate) : 'Availability Calendar' }}
+          <!-- Header -->
+          <div class="bg-gray-900 p-8 text-white">
+            <h3 class="text-xs font-black tracking-widest opacity-60 mb-2">Select Date</h3>
+            <p class="text-xl font-black tracking-tight">
+              {{ selectedDate ? formatDateDisplay(selectedDate) : 'Calendar' }}
             </p>
           </div>
           
-          <div class="p-6">
+          <div class="p-8">
             <!-- Navigation -->
             <div class="flex items-center justify-between mb-8">
               <button 
                 type="button" 
                 @click.stop="prevMonth" 
-                class="p-2.5 hover:bg-gray-50 rounded-xl transition-all border border-transparent hover:border-gray-100"
+                class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-xl transition-all border border-gray-100"
               >
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                  <path d="M15 18l-6-6 6-6"/>
-                </svg>
+                <ChevronLeft class="w-5 h-5" />
               </button>
               
-              <div class="flex gap-2">
-                <span class="text-[11px]  uppercase tracking-widest text-gray-900">
-                  {{ months[currentMonth] }} {{ currentYear }}
-                </span>
+              <div class="text-sm font-black text-gray-900 tracking-tight">
+                {{ months[currentMonth] }} {{ currentYear }}
               </div>
               
               <button 
                 type="button" 
                 @click.stop="nextMonth" 
-                class="p-2.5 hover:bg-gray-50 rounded-xl transition-all border border-transparent hover:border-gray-100"
+                class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-xl transition-all border border-gray-100"
               >
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                  <path d="M9 18l6-6-6-6"/>
-                </svg>
+                <ChevronRight class="w-5 h-5" />
               </button>
             </div>
             
             <!-- Calendar Grid -->
-            <div class="grid grid-cols-7 gap-1 mb-2">
-              <div v-for="d in ['S','M','T','W','T','F','S']" :key="d" class="text-center text-[9px]  text-gray-400 py-1">{{ d }}</div>
+            <div class="grid grid-cols-7 gap-1 mb-4">
+              <div v-for="d in ['S','M','T','W','T','F','S']" :key="d" class="text-center text-xs font-black text-gray-400 py-1">{{ d }}</div>
             </div>
             
-            <div class="grid grid-cols-7 gap-1">
+            <div class="grid grid-cols-7 gap-2">
               <button 
                 v-for="(day, i) in calendarDays" 
                 :key="i" 
                 type="button" 
                 :disabled="!day.isCurrentMonth"
                 :class="[
-                  'aspect-square flex items-center justify-center text-[11px] font-bold rounded-xl transition-all',
-                  day.isCurrentMonth ? 'hover:bg-gray-900 hover:text-white cursor-pointer' : 'text-gray-100 pointer-events-none',
-                  day.isToday && !day.isSelected ? 'text-gray-900 border border-gray-900' : '',
-                  day.isSelected ? 'bg-gray-900 text-white shadow-lg' : ''
+                  'aspect-square flex items-center justify-center text-xs font-bold rounded-xl transition-all',
+                  day.isCurrentMonth ? 'hover:bg-gray-100 cursor-pointer' : 'text-gray-100 pointer-events-none',
+                  day.isToday && !day.isSelected ? 'text-black bg-gray-50' : '',
+                  day.isSelected ? 'bg-black text-white' : 'text-gray-700'
                 ]"
                 @click.stop="selectDay(day)"
               >
@@ -161,18 +144,18 @@
           </div>
           
           <!-- Footer Actions -->
-          <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+          <div class="px-8 pb-8 pt-2 flex items-center gap-3">
              <button 
               type="button" 
               @click.stop="setToday" 
-              class="flex-1 py-3 text-[9px]  uppercase tracking-widest border border-gray-100 hover:bg-gray-50 rounded-xl transition-all"
+              class="flex-1 py-3.5 text-xs font-bold border border-gray-100 hover:bg-gray-50 rounded-xl transition-all"
             >
               Today
             </button>
             <button 
               type="button" 
               @click.stop="clearDateValue" 
-              class="flex-1 py-3 text-[9px]  uppercase tracking-widest bg-gray-900 text-white rounded-xl transition-all hover:bg-black shadow-lg shadow-gray-200"
+              class="flex-1 py-3.5 text-xs font-bold bg-black text-white rounded-xl transition-all hover:bg-gray-800"
             >
               Clear
             </button>
@@ -185,38 +168,34 @@
     <Transition name="picker-fade">
       <div 
         v-if="showTimePicker"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
         @click="closeTimePicker"
       >
         <div 
-          class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform"
+          class="bg-white rounded-3xl w-full max-w-sm overflow-hidden transform border border-gray-100 shadow-2xl"
           @click.stop
         >
-          <div class="bg-gradient-to-br from-[#033958] to-[#055a8c] p-6 text-white">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-xl font-bold">Select Time</h3>
+          <div class="bg-gray-900 p-8 text-white">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-black tracking-widest opacity-60">Set Time</h3>
               <button 
                 type="button" 
                 @click.stop="closeTimePicker"
-                class="p-2 hover:bg-white/20 rounded-full transition-all"
+                class="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-xl transition-all"
               >
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path d="M18 6L6 18M6 6l12 12"/>
-                </svg>
+                <X class="w-5 h-5 text-white" />
               </button>
             </div>
-            <p class="text-white/80 text-2xl font-mono">
+            <p class="text-3xl font-black tracking-tight">
               {{ selectedHour }}:{{ selectedMinute }} {{ selectedPeriod }}
             </p>
           </div>
           
-          <div class="p-8">
-            <div class="flex items-center justify-center gap-6 mb-8">
+          <div class="p-10">
+            <div class="flex items-center justify-center gap-6 mb-10">
               <div class="flex flex-col items-center">
-                <button type="button" @click.stop="incHour" class="p-3 hover:bg-gray-100 rounded-xl mb-3 transition-all group">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" class="group-hover:scale-110 transition-transform">
-                    <path d="M18 15l-6-6-6 6"/>
-                  </svg>
+                <button type="button" @click.stop="incHour" class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 rounded-xl mb-4 transition-all group">
+                  <ChevronUp class="w-6 h-6 group-hover:-translate-y-0.5 transition-transform" />
                 </button>
                 <input 
                   type="text" 
@@ -225,22 +204,18 @@
                   @focus="handleFocusSelect" 
                   @click.stop 
                   maxlength="2"
-                  class="w-20 text-center text-4xl font-bold border-2 border-gray-200 focus:border-[#033958] rounded-2xl py-4 focus:outline-none focus:ring-4 focus:ring-[#033958]/20 transition-all bg-gray-50"
+                  class="w-20 text-center text-4xl font-black bg-gray-50 border-2 border-transparent focus:border-black rounded-2xl py-6 transition-all"
                 />
-                <button type="button" @click.stop="decHour" class="p-3 hover:bg-gray-100 rounded-xl mt-3 transition-all group">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" class="group-hover:scale-110 transition-transform">
-                    <path d="M6 9l6 6 6-6"/>
-                  </svg>
+                <button type="button" @click.stop="decHour" class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 rounded-xl mt-4 transition-all group">
+                  <ChevronDown class="w-6 h-6 group-hover:translate-y-0.5 transition-transform" />
                 </button>
               </div>
               
-              <span class="text-5xl font-bold text-gray-500 select-none">:</span>
+              <span class="text-4xl font-black text-gray-300">:</span>
               
               <div class="flex flex-col items-center">
-                <button type="button" @click.stop="incMin" class="p-3 hover:bg-gray-100 rounded-xl mb-3 transition-all group">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" class="group-hover:scale-110 transition-transform">
-                    <path d="M18 15l-6-6-6 6"/>
-                  </svg>
+                <button type="button" @click.stop="incMin" class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 rounded-xl mb-4 transition-all group">
+                  <ChevronUp class="w-6 h-6 group-hover:-translate-y-0.5 transition-transform" />
                 </button>
                 <input 
                   type="text" 
@@ -249,25 +224,23 @@
                   @focus="handleFocusSelect" 
                   @click.stop 
                   maxlength="2"
-                  class="w-20 text-center text-4xl font-bold border-2 border-gray-200 focus:border-[#033958] rounded-2xl py-4 focus:outline-none focus:ring-4 focus:ring-[#033958]/20 transition-all bg-gray-50"
+                  class="w-20 text-center text-4xl font-black bg-gray-50 border-2 border-transparent focus:border-black rounded-2xl py-6 transition-all"
                 />
-                <button type="button" @click.stop="decMin" class="p-3 hover:bg-gray-100 rounded-xl mt-3 transition-all group">
-                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" class="group-hover:scale-110 transition-transform">
-                    <path d="M6 9l6 6 6-6"/>
-                  </svg>
+                <button type="button" @click.stop="decMin" class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 rounded-xl mt-4 transition-all group">
+                  <ChevronDown class="w-6 h-6 group-hover:translate-y-0.5 transition-transform" />
                 </button>
               </div>
             </div>
             
-            <div class="flex gap-3">
+            <div class="flex gap-4">
               <button 
                 type="button" 
                 @click.stop="setPeriod('AM')"
                 :class="[
-                  'flex-1 px-6 py-4 text-lg font-bold rounded-2xl transition-all transform',
+                  'flex-1 py-5 text-lg font-black rounded-2xl transition-all',
                   selectedPeriod === 'AM' 
-                    ? 'bg-[#033958] text-white shadow-lg scale-105' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-black text-white' 
+                    : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
                 ]"
               >
                 AM
@@ -276,10 +249,10 @@
                 type="button" 
                 @click.stop="setPeriod('PM')"
                 :class="[
-                  'flex-1 px-6 py-4 text-lg font-bold rounded-2xl transition-all transform',
+                  'flex-1 py-5 text-lg font-black rounded-2xl transition-all',
                   selectedPeriod === 'PM' 
-                    ? 'bg-[#033958] text-white shadow-lg scale-105' 
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-black text-white' 
+                    : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
                 ]"
               >
                 PM
@@ -287,26 +260,26 @@
             </div>
           </div>
           
-          <div class="px-6 pb-6 flex justify-between border-t pt-6">
+          <div class="px-10 pb-10 flex justify-between gap-4">
             <button 
               type="button" 
               @click.stop="setNow"
-              class="px-5 py-2.5 text-sm text-[#033958] hover:text-white hover:bg-[#033958] font-bold rounded-xl transition-all border-2 border-[#033958]"
+              class="px-6 py-3.5 text-sm font-black border-2 border-black rounded-xl transition-all hover:bg-black hover:text-white"
             >
               Now
             </button>
-            <div class="flex gap-3">
+            <div class="flex gap-3 flex-1">
               <button 
                 type="button" 
                 @click.stop="clearTimeValue"
-                class="px-5 py-2.5 text-sm text-gray-600 hover:text-gray-800 font-semibold hover:bg-gray-100 rounded-xl transition-all"
+                class="flex-1 py-3.5 text-sm font-bold text-gray-500 hover:bg-gray-50 rounded-xl"
               >
                 Clear
               </button>
               <button 
                 type="button" 
                 @click.stop="confirmTimeValue"
-                class="px-6 py-2.5 text-sm text-white bg-[#033958] hover:bg-[#022f42] rounded-xl font-bold shadow-lg hover:shadow-xl transition-all"
+                class="flex-1 py-3.5 text-sm font-black text-white bg-black hover:bg-gray-800 rounded-xl"
               >
                 Confirm
               </button>
@@ -316,72 +289,72 @@
       </div>
     </Transition>
     
-    <!-- DateTime Picker - Simplified for brevity, combines date + time -->
+    <!-- DateTime Picker -->
     <Transition name="picker-fade">
       <div 
         v-if="showDateTimePicker"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overflow-y-auto"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
         @click="closeDateTimePicker"
       >
         <div 
-          class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl my-8 overflow-hidden transform"
+          class="bg-white rounded-3xl w-full max-w-4xl my-8 overflow-hidden transform border border-gray-100 shadow-2xl"
           @click.stop
         >
-          <div class="bg-gradient-to-br from-[#033958] to-[#055a8c] p-6 text-white">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-2xl font-bold">Select Date & Time</h3>
+          <div class="bg-gray-900 p-8 text-white">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-black tracking-widest opacity-60">Schedule Product</h3>
               <button 
                 type="button" 
                 @click.stop="closeDateTimePicker"
-                class="p-2 hover:bg-white/20 rounded-full transition-all"
+                class="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-xl transition-all"
               >
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path d="M18 6L6 18M6 6l12 12"/>
-                </svg>
+                <X class="w-6 h-6" />
               </button>
             </div>
-            <p class="text-white/80">
-              {{ dtSelectedDate ? `${formatDateDisplay(dtSelectedDate)} • ${selectedHour}:${selectedMinute} ${selectedPeriod}` : 'No date & time selected' }}
+            <p class="text-2xl font-black tracking-tight">
+              {{ dtSelectedDate ? `${formatDateDisplay(dtSelectedDate)} • ${selectedHour}:${selectedMinute} ${selectedPeriod}` : 'Select Date & Time' }}
             </p>
           </div>
           
-          <div class="p-6 md:p-8 grid md:grid-cols-2 gap-8">
+          <div class="p-8 md:p-12 grid md:grid-cols-2 gap-12">
             <div>
-              <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
-                <span class="p-2 bg-[#033958]/10 rounded-lg">📅</span> DATE
+              <h4 class="text-xs font-black tracking-widest text-gray-400 mb-8 flex items-center gap-3">
+                <Calendar class="w-5 h-5" />
+                DATE SELECTION
               </h4>
               
-              <div class="flex items-center justify-between mb-4">
-                <button type="button" @click.stop="prevMonth" class="p-2 hover:bg-gray-100 rounded-xl">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path d="M15 18l-6-6 6-6"/>
-                  </svg>
+              <div class="flex items-center justify-between mb-8">
+                <button type="button" @click.stop="prevMonth" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-xl border border-gray-100">
+                  <ChevronLeft class="w-5 h-5" />
                 </button>
                 <div class="flex gap-2">
-                  <select v-model="currentMonth" @click.stop class="px-3 py-2 bg-gray-50 border-2 border-transparent hover:border-[#033958] rounded-xl font-bold text-sm">
+                  <select v-model="currentMonth" @click.stop class="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-black text-xs outline-none focus:border-black transition-all">
                     <option v-for="(m, i) in months" :key="i" :value="i">{{ m.slice(0,3) }}</option>
                   </select>
-                  <select v-model="currentYear" @click.stop class="px-3 py-2 bg-gray-50 border-2 border-transparent hover:border-[#033958] rounded-xl font-bold text-sm">
+                  <select v-model="currentYear" @click.stop class="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-black text-xs outline-none focus:border-black transition-all">
                     <option v-for="y in yearRange" :key="y" :value="y">{{ y }}</option>
                   </select>
                 </div>
-                <button type="button" @click.stop="nextMonth" class="p-2 hover:bg-gray-100 rounded-xl">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path d="M9 18l6-6-6-6"/>
-                  </svg>
+                <button type="button" @click.stop="nextMonth" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-xl border border-gray-100">
+                  <ChevronRight class="w-5 h-5" />
                 </button>
               </div>
               
               <div class="grid grid-cols-7 gap-1 mb-2">
-                <div v-for="d in weekDays" :key="d" class="text-center text-xs font-bold text-gray-500 py-1">{{ d }}</div>
+                <div v-for="d in weekDays" :key="d" class="text-center text-[10px] font-black text-gray-400 py-1">{{ d }}</div>
               </div>
-              <div class="grid grid-cols-7 gap-1 mb-4">
+              <div class="grid grid-cols-7 gap-2">
                 <button 
                   v-for="(day, i) in dtCalendarDays" 
                   :key="i" 
                   type="button" 
                   :disabled="!day.isCurrentMonth"
-                  :class="getDTDayClass(day)"
+                  :class="[
+                    'aspect-square flex items-center justify-center text-xs font-bold rounded-xl transition-all',
+                    day.isCurrentMonth ? 'hover:bg-gray-100 cursor-pointer' : 'text-gray-100 pointer-events-none',
+                    day.isToday && !day.isSelected ? 'text-black bg-gray-50' : '',
+                    day.isSelected ? 'bg-black text-white' : 'text-gray-700'
+                  ]"
                   @click.stop="selectDTDay(day)"
                 >
                   {{ day.date }}
@@ -390,16 +363,15 @@
             </div>
             
             <div>
-              <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
-                <span class="p-2 bg-[#033958]/10 rounded-lg">🕐</span> TIME
+              <h4 class="text-xs font-black tracking-widest text-gray-400 mb-10 flex items-center gap-3">
+                <Clock class="w-5 h-5" />
+                TIME SELECTION
               </h4>
               
-              <div class="flex items-center justify-center gap-4 mb-6">
+              <div class="flex items-center justify-center gap-6 mb-10">
                 <div class="flex flex-col items-center">
-                  <button type="button" @click.stop="incHour" class="p-2 hover:bg-gray-100 rounded-lg mb-2">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path d="M18 15l-6-6-6 6"/>
-                    </svg>
+                  <button type="button" @click.stop="incHour" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg mb-4">
+                    <ChevronUp class="w-5 h-5" />
                   </button>
                   <input 
                     type="text" 
@@ -408,20 +380,16 @@
                     @focus="handleFocusSelect" 
                     @click.stop 
                     maxlength="2"
-                    class="w-16 text-center text-3xl font-bold border-2 border-gray-200 focus:border-[#033958] rounded-xl py-6 focus:outline-none bg-gray-50"
+                    class="w-20 text-center text-4xl font-black bg-gray-50 border-2 border-transparent focus:border-black rounded-2xl py-6 outline-none transition-all"
                   />
-                  <button type="button" @click.stop="decHour" class="p-2 hover:bg-gray-100 rounded-lg mt-2">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path d="M6 9l6 6 6-6"/>
-                    </svg>
+                  <button type="button" @click.stop="decHour" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg mt-4">
+                    <ChevronDown class="w-5 h-5" />
                   </button>
                 </div>
-                <span class="text-4xl font-bold text-gray-500">:</span>
+                <span class="text-5xl font-black text-gray-200">:</span>
                 <div class="flex flex-col items-center">
-                  <button type="button" @click.stop="incMin" class="p-2 hover:bg-gray-100 rounded-lg mb-2">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path d="M18 15l-6-6-6 6"/>
-                    </svg>
+                  <button type="button" @click.stop="incMin" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg mb-4">
+                    <ChevronUp class="w-5 h-5" />
                   </button>
                   <input 
                     type="text" 
@@ -430,28 +398,26 @@
                     @focus="handleFocusSelect" 
                     @click.stop 
                     maxlength="2"
-                    class="w-16 text-center text-3xl font-bold border-2 border-gray-200 focus:border-[#033958] rounded-xl py-6 focus:outline-none bg-gray-50"
+                    class="w-20 text-center text-4xl font-black bg-gray-50 border-2 border-transparent focus:border-black rounded-2xl py-6 outline-none transition-all"
                   />
-                  <button type="button" @click.stop="decMin" class="p-2 hover:bg-gray-100 rounded-lg mt-2">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path d="M6 9l6 6 6-6"/>
-                    </svg>
+                  <button type="button" @click.stop="decMin" class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg mt-4">
+                    <ChevronDown class="w-5 h-5" />
                   </button>
                 </div>
               </div>
               
-              <div class="flex gap-2">
+              <div class="flex gap-4">
                 <button 
                   type="button" 
                   @click.stop="setPeriod('AM')"
-                  :class="['flex-1 px-4 py-6 text-base font-bold rounded-xl transition-all', selectedPeriod === 'AM' ? 'bg-[#033958] text-white shadow-lg' : 'bg-gray-100 text-gray-600 hover:bg-gray-200']"
+                  :class="['flex-1 py-5 text-lg font-black rounded-2xl transition-all', selectedPeriod === 'AM' ? 'bg-black text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100']"
                 >
                   AM
                 </button>
                 <button 
                   type="button" 
                   @click.stop="setPeriod('PM')"
-                  :class="['flex-1 px-4 py-6 text-base font-bold rounded-xl transition-all', selectedPeriod === 'PM' ? 'bg-[#033958] text-white shadow-lg' : 'bg-gray-100 text-gray-600 hover:bg-gray-200']"
+                  :class="['flex-1 py-5 text-lg font-black rounded-2xl transition-all', selectedPeriod === 'PM' ? 'bg-black text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100']"
                 >
                   PM
                 </button>
@@ -459,28 +425,28 @@
             </div>
           </div>
           
-          <div class="px-6 pb-6 flex justify-between border-t pt-6">
+          <div class="px-12 pb-12 flex justify-between items-center gap-6 pt-8 border-t border-gray-50">
             <button 
               type="button" 
               @click.stop="setDTNow"
-              class="px-5 py-2.5 text-sm text-[#033958] hover:text-white hover:bg-[#033958] font-bold rounded-xl transition-all border-2 border-[#033958]"
+              class="px-8 py-3.5 text-sm font-black border-2 border-black rounded-xl transition-all hover:bg-black hover:text-white"
             >
-              Now
+              Set Current Time
             </button>
-            <div class="flex gap-3">
+            <div class="flex gap-4 flex-1">
               <button 
                 type="button" 
                 @click.stop="clearDTValue"
-                class="px-5 py-2.5 text-sm text-gray-600 font-semibold hover:bg-gray-100 rounded-xl transition-all"
+                class="flex-1 py-3.5 text-sm font-bold text-gray-500 hover:bg-gray-50 rounded-xl transition-all"
               >
-                Clear
+                Reset
               </button>
               <button 
                 type="button" 
                 @click.stop="confirmDTValue"
-                class="px-6 py-2.5 text-sm text-white bg-[#033958] hover:bg-[#022f42] rounded-xl font-bold shadow-lg transition-all"
+                class="flex-1 py-3.5 text-sm font-black text-white bg-black hover:bg-gray-800 rounded-xl transition-all"
               >
-                Confirm
+                Confirm Selection
               </button>
             </div>
           </div>
@@ -492,6 +458,7 @@
 
 <script setup lang="ts">
 import { ref, computed, useId, watch } from 'vue'
+import { Eye, EyeOff, ChevronLeft, ChevronRight, X, ChevronUp, ChevronDown, Calendar, Clock } from 'lucide-vue-next'
 
 defineOptions({
   inheritAttrs: false
@@ -527,12 +494,7 @@ const props = withDefaults(defineProps<Props>(), {
   rows: 4
 })
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string | number]
-  'input': [event: Event]
-  'focus': [event: FocusEvent]
-  'blur': [event: FocusEvent]
-}>()
+const emit = defineEmits(['update:modelValue', 'input', 'focus', 'blur'])
 
 const isFocused = ref(false)
 const showPassword = ref(false)
@@ -571,15 +533,6 @@ const displayValue = computed(() => {
     return parsed ? `${formatDateDisplay(parsed.date)} • ${parsed.hour}:${parsed.minute} ${parsed.period}` : props.modelValue
   }
   return props.modelValue
-})
-
-const roundedClasses = computed(() => {
-  switch (props.position) {
-    case 'top': return 'rounded-t-2xl rounded-b-sm'
-    case 'middle': return 'rounded-2xl'
-    case 'bottom': return 'rounded-b-2xl rounded-t-sm'
-    default: return 'rounded-2xl'
-  }
 })
 
 const yearRange = computed(() => {
@@ -651,24 +604,6 @@ function generateCalendar(compareDate: Date | null): CalendarDay[] {
   }
   
   return days
-}
-
-function getDayClass(day: CalendarDay) {
-  return [
-    'aspect-square p-2 text-sm font-semibold rounded-xl transition-all relative',
-    day.isCurrentMonth ? 'hover:bg-gray-100 hover:scale-105 cursor-pointer' : 'text-gray-500 opacity-40 cursor-not-allowed',
-    day.isToday && !day.isSelected ? 'bg-blue-50 text-[#033958] ring-2 ring-[#033958] ring-inset font-bold' : '',
-    day.isSelected ? 'bg-[#033958] text-white shadow-lg scale-105' : ''
-  ]
-}
-
-function getDTDayClass(day: CalendarDay) {
-  return [
-    'aspect-square p-2 text-xs font-medium rounded-lg transition-all',
-    day.isCurrentMonth ? 'hover:bg-gray-100 cursor-pointer' : 'text-gray-500 opacity-30 cursor-not-allowed',
-    day.isToday && !day.isSelected ? 'border-2 border-[#033958] text-[#033958] font-bold' : '',
-    day.isSelected ? 'bg-[#033958] text-white shadow-md' : ''
-  ]
 }
 
 const handleInput = (e: Event) => {

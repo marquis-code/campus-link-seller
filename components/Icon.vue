@@ -18,6 +18,13 @@ const props = defineProps<{
 }>()
 
 const lucideIcon = computed(() => {
+  if (!props.name) return icons.HelpCircle
+
+  // If it doesn't start with ph:, assume it's a direct Lucide name
+  if (!props.name.startsWith('ph:')) {
+    return icons[props.name as keyof typeof icons] || icons.HelpCircle
+  }
+
   // Map Phosphor icons to Lucide icons
   const map: Record<string, keyof typeof icons> = {
     'ph:arrow-left-bold': 'ArrowLeft',
@@ -63,9 +70,13 @@ const lucideIcon = computed(() => {
     'ph:eye-slash-bold': 'EyeOff',
     'ph:lock-bold': 'Lock',
     'ph:envelope-simple-bold': 'Mail',
+    'ph:squares-four-bold': 'LayoutDashboard',
+    'ph:shopping-cart-bold': 'ShoppingCart',
+    'ph:package-bold': 'Package',
+    'ph:list-bold': 'List',
   }
 
   const iconName = map[props.name] || 'HelpCircle'
-  return icons[iconName] || icons.HelpCircle
+  return icons[iconName as keyof typeof icons] || icons.HelpCircle
 })
 </script>

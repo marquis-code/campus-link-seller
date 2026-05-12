@@ -1,120 +1,186 @@
 <template>
-  <div class="space-y-10 max-w-4xl mx-auto">
+  <div class="max-w-4xl mx-auto pb-20">
     <!-- Header -->
-    <div class="flex items-center gap-4">
-      <button @click="$router.back()" class="w-12 h-12 glass-card flex items-center justify-center hover:bg-dark-100 transition-colors">
-        <Icon name="ph:arrow-left-bold" />
-      </button>
-      <h1 class="text-3xl font-bold text-dark-900 tracking-tight">Add new product</h1>
+    <div class="flex items-center justify-between mb-12">
+      <div class="flex items-center gap-5">
+        <button @click="$router.back()" class="w-12 h-12 rounded-2xl border border-gray-100 bg-white flex items-center justify-center text-gray-400 hover:bg-black hover:text-white transition-all">
+          <ArrowLeft class="w-5 h-5" />
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-gray-900">Create Listing</h1>
+          <p class="text-sm text-gray-500 mt-1 font-medium">Add a new item to your campus store catalog.</p>
+        </div>
+      </div>
     </div>
 
-    <form @submit.prevent="handleSubmit" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Image Upload Section -->
-      <div class="md:col-span-1 space-y-4">
-        <h3 class="text-sm font-bold text-dark-50 tracking-widest ml-1">Product image</h3>
-        <div class="relative group aspect-square rounded-[32px] border-2 border-dashed border-dark-200 bg-white flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:border-primary-400 hover:bg-primary-50/30 transition-all overflow-hidden" @click="$refs.fileInput.click()">
-          <img v-if="previewImage" :src="previewImage" class="absolute inset-0 w-full h-full object-cover" />
-          <div v-else class="space-y-2">
-            <Icon name="ph:image-duotone" class="text-5xl text-dark-300" />
-            <p class="text-xs font-bold text-dark-400">Click to upload image</p>
+    <form @submit.prevent="handleSubmit" class="space-y-10">
+      <!-- Media Section -->
+      <div class="bg-white rounded-[2.5rem] border border-gray-100 p-10">
+        <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center border border-gray-100">
+              <Image class="w-5 h-5 text-gray-400" />
+            </div>
+            <div>
+              <h3 class="text-lg font-black text-gray-900 tracking-tight">Product Media</h3>
+              <p class="text-xs font-bold text-gray-400 mt-0.5">High-quality assets improve conversion</p>
+            </div>
+          </div>
+          <span class="px-4 py-1.5 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-black text-gray-400">
+            {{ previewImages.length }} / 5 Assets
+          </span>
+        </div>
+        
+        <div 
+          class="relative rounded-[2rem] border-2 border-dashed border-gray-100 bg-gray-50/30 p-10 text-center hover:border-black hover:bg-white transition-all cursor-pointer group"
+          :class="previewImages.length > 0 ? '' : 'aspect-square flex flex-col items-center justify-center'"
+          @click="previewImages.length === 0 ? $refs.fileInput.click() : null"
+        >
+          <div v-if="previewImages.length > 0" class="w-full">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-4">
+              <div v-for="(img, idx) in previewImages" :key="idx" class="relative aspect-square rounded-2xl overflow-hidden group/img border border-gray-100">
+                <img :src="img" class="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                  <button type="button" @click.stop="removeImage(idx)" class="bg-white rounded-xl p-3 text-red-500 hover:bg-red-50 transition-all active:scale-95">
+                    <Trash2 class="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+              <button 
+                v-if="previewImages.length < 5"
+                type="button" 
+                @click.stop="$refs.fileInput.click()" 
+                class="aspect-square rounded-2xl border-2 border-dashed border-gray-100 flex flex-col items-center justify-center gap-3 text-gray-400 hover:border-black hover:text-black transition-all bg-white hover:bg-gray-50"
+              >
+                <Plus class="w-8 h-8" />
+                <span class="text-[10px] font-black">Add Asset</span>
+              </button>
+            </div>
           </div>
           
-          <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="handleImageUpload" />
+          <div v-else class="space-y-6 py-10">
+            <div class="w-24 h-24 rounded-[2rem] bg-white border border-gray-100 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500 shadow-sm">
+              <ImageIcon class="w-10 h-10 text-gray-200" />
+            </div>
+            <div>
+              <p class="text-base font-black text-gray-900 tracking-tight">Upload Media Assets</p>
+              <p class="text-xs text-gray-400 mt-2 font-medium">Drag and drop or select files to begin</p>
+            </div>
+            <p class="text-[10px] text-gray-300 font-bold">Recommended: 1080x1080px (Max 5MB)</p>
+          </div>
           
-          <div v-if="uploading" class="absolute inset-0 bg-white/80 backdrop-blur flex items-center justify-center">
-            <Icon name="ph:spinner-bold" class="animate-spin text-3xl text-primary-600" />
+          <input type="file" ref="fileInput" class="hidden" accept="image/*" multiple @change="handleImageUpload" />
+          
+          <div v-if="uploading" class="absolute inset-0 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center gap-4 rounded-[2rem] z-10">
+            <Loader2 class="w-12 h-12 animate-spin text-black" />
+            <p class="text-sm font-black text-black tracking-tight">Synchronizing Assets...</p>
           </div>
         </div>
-        <p class="text-[10px] text-dark-400 font-medium text-center">Recommended size: 800x800px. Max: 5MB.</p>
       </div>
 
-      <!-- Form Details -->
-      <div class="md:col-span-2 space-y-6">
-        <div class="glass-card p-8 space-y-6 bg-white border-dark-100">
-          <div class="space-y-4">
-            <AnimatedInput 
-              label="Product name"
-              v-model="form.name"
-              placeholder="e.g. Designer Sneakers"
-              required
-            />
-
-            <div class="grid grid-cols-2 gap-4">
-              <AnimatedInput 
-                label="Selling price"
-                v-model="form.price"
-                type="number"
-                placeholder="0.00"
-                required
-              >
-                <template #left>
-                  <span class="font-bold text-dark-400 mr-1">₦</span>
-                </template>
-              </AnimatedInput>
-              <AnimatedInput 
-                label="Commission per sale"
-                v-model="form.commissionAmount"
-                type="number"
-                placeholder="0.00"
-                required
-              >
-                <template #left>
-                  <span class="font-bold text-emerald-500 mr-1">₦</span>
-                </template>
-              </AnimatedInput>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-              <SelectInput 
-                label="Category"
-                v-model="form.category"
-                :options="categories.map(c => ({ label: `${c.icon} ${c.name}`, value: c._id }))"
-                placeholder="Select category"
-                required
-              />
-              <SelectInput 
-                label="Campus"
-                v-model="form.campus"
-                :options="campuses.map(c => ({ label: c.name, value: c._id }))"
-                placeholder="Select campus"
-                required
-              />
-            </div>
-
-            <AnimatedInput 
-              label="Description"
-              v-model="form.description"
-              type="textarea"
-              placeholder="Describe your product in detail..."
-              required
-            />
+      <!-- Information Section -->
+      <div class="bg-white rounded-[2.5rem] border border-gray-100 p-10 space-y-10">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center border border-gray-100">
+            <FileText class="w-5 h-5 text-gray-400" />
           </div>
-
-          <div class="pt-4 flex flex-col gap-3">
-            <button type="submit" :disabled="submitting || uploading" class="btn-primary py-5 text-lg font-bold">
-              <template v-if="submitting">
-                <Icon name="ph:spinner-bold" class="animate-spin text-2xl" />
-              </template>
-              <template v-else>Publish product</template>
-            </button>
-            <p class="text-center text-[10px] text-dark-400 font-bold tracking-widest">
-              By publishing, you agree to our terms of service.
-            </p>
+          <div>
+            <h3 class="text-lg font-black text-gray-900 tracking-tight">Listing Specification</h3>
+            <p class="text-xs font-bold text-gray-400 mt-0.5">Core product details and attributes</p>
           </div>
         </div>
+
+        <div class="grid grid-cols-1 gap-10">
+          <AnimatedInput 
+            label="Product Title"
+            v-model="form.name"
+            placeholder="e.g. Premium Cotton Hoodie"
+            required
+          />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <AnimatedInput 
+              label="Retail Price (₦)"
+              v-model="form.price"
+              type="number"
+              placeholder="0.00"
+              required
+            />
+            <AnimatedInput 
+              label="Promoter Incentive (₦)"
+              v-model="form.commissionAmount"
+              type="number"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <SelectInput 
+              label="Classification"
+              v-model="form.category"
+              :options="categories.map(c => ({ label: c.name, value: c._id }))"
+              placeholder="Select category"
+              required
+            />
+            <SelectInput 
+              label="Target Institution"
+              v-model="form.campus"
+              :options="campuses.map(c => ({ label: c.name, value: c._id }))"
+              placeholder="Select campus"
+              required
+            />
+          </div>
+
+          <AnimatedInput 
+            label="Product Narrative"
+            v-model="form.description"
+            type="textarea"
+            placeholder="Provide a compelling description for students and promoters..."
+            required
+            class="min-h-[180px]"
+          />
+        </div>
+      </div>
+
+      <!-- Submission Hub -->
+      <div class="flex flex-col sm:flex-row items-center gap-5 pt-4">
+        <button 
+          type="button" 
+          @click="$router.back()"
+          class="w-full sm:flex-1 py-5 rounded-3xl border border-gray-100 text-sm font-black text-gray-400 hover:bg-gray-50 transition-all"
+        >
+          Abort Sequence
+        </button>
+        <button 
+          type="submit" 
+          :disabled="submitting || uploading" 
+          class="w-full sm:flex-[2] py-5 rounded-3xl bg-black text-white text-sm font-black hover:bg-gray-800 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+        >
+          <Loader2 v-if="submitting" class="animate-spin w-6 h-6" />
+          <template v-else>
+            <CheckCircle2 class="w-6 h-6" />
+            Publish to Store
+          </template>
+        </button>
       </div>
     </form>
   </div>
 </template>
 
+
 <script setup lang="ts">
+import { ArrowLeft, Plus, Trash2, Image as ImageIcon, Loader2, CheckCircle2, FileText, Image } from 'lucide-vue-next'
 import AnimatedInput from '@/components/ui/AnimatedInput.vue'
 import SelectInput from '@/components/ui/SelectInput.vue'
 
-const { categories, campuses, fetchCategories, fetchCampuses, addProduct, uploadImage } = useProducts()
+const { categories, campuses, fetchCategories, fetchCampuses, addProduct, uploadMultipleImages } = useProducts()
+const { showToast } = useCustomToast()
+
 const uploading = ref(false)
 const submitting = ref(false)
-const previewImage = ref('')
+const previewImages = ref<string[]>([])
+const fileInput = ref(null)
 
 const form = reactive({
   name: '',
@@ -123,51 +189,71 @@ const form = reactive({
   description: '',
   category: '',
   campus: '',
-  images: []
+  images: [] as string[]
 })
 
 onMounted(async () => {
   await Promise.all([fetchCategories(), fetchCampuses()])
 })
 
-const handleImageUpload = async (event) => {
-  const file = event.target.files[0]
-  if (!file) return
+const handleImageUpload = async (event: any) => {
+  const files = Array.from(event.target.files) as File[]
+  if (!files.length) return
+  if (previewImages.value.length + files.length > 5) {
+    showToast({ title: 'Limit Exceeded', message: 'You can only upload up to 5 images.', toastType: 'warning' })
+    return
+  }
 
   uploading.value = true
-  const formData = new FormData()
-  formData.append('file', file)
-
   try {
-    const data: any = await uploadImage(formData)
-    form.images = [data.url]
-    previewImage.value = data.url
+    const data: any = await uploadMultipleImages(files)
+    if (Array.isArray(data)) {
+      const urls = data.map((d: any) => d.url)
+      form.images = [...form.images, ...urls]
+      previewImages.value = [...previewImages.value, ...urls]
+      showToast({ title: 'Success', message: 'Images uploaded successfully', toastType: 'success' })
+    }
   } catch (err) {
-    alert('Image upload failed')
+    showToast({ title: 'Upload Failed', message: 'Failed to upload images.', toastType: 'error' })
   } finally {
     uploading.value = false
+    if (event.target) event.target.value = ''
   }
 }
 
+const removeImage = (index: number) => {
+  previewImages.value.splice(index, 1)
+  form.images.splice(index, 1)
+}
+
 const handleSubmit = async () => {
-  if (form.images.length === 0) {
-    alert('Please upload a product image')
+  if (!form.name || !form.price || !form.description || !form.campus) {
+    showToast({ title: 'Missing Fields', message: 'Please fill in all required fields.', toastType: 'warning' })
     return
   }
-  if (form.commissionAmount >= form.price) {
-    alert('Commission cannot be higher than or equal to the price')
+  if (form.images.length === 0) {
+    showToast({ title: 'Missing Image', message: 'Please upload at least one product image.', toastType: 'warning' })
+    return
+  }
+  if (Number(form.commissionAmount) >= Number(form.price)) {
+    showToast({ title: 'Invalid Commission', message: 'Commission must be less than the price.', toastType: 'warning' })
     return
   }
 
   submitting.value = true
+  const payload: any = { ...form }
+  if (!payload.category) delete payload.category
+  
   try {
-    await addProduct(form)
-    alert('Product added successfully!')
+    await addProduct(payload)
+    showToast({ title: 'Success', message: 'Your product is now live on campus!', toastType: 'success' })
     navigateTo('/dashboard/products')
-  } catch (err) {
-    alert(err.data?.message || 'Failed to add product')
+  } catch (err: any) {
+    showToast({ title: 'Error', message: err.data?.message || 'Failed to add product', toastType: 'error' })
   } finally {
     submitting.value = false
   }
 }
+
+definePageMeta({ layout: 'default' })
 </script>

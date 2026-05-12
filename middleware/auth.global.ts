@@ -1,7 +1,31 @@
 export default defineNuxtRouteMiddleware((to) => {
   const { token } = useUser()
   
-  if (!token.value && to.path !== '/login' && to.path !== '/signup' && to.path !== '/') {
-    return navigateTo('/')
+  // Paths that are always public (like the landing page)
+  const publicPaths = ['/']
+  
+  // Paths that only unauthenticated users should access (like login, signup)
+  const authPaths = ['/login', '/signup']
+  
+  // Prefixes for public pages (academy, help center, legal docs)
+  const publicPrefixes = ['/resources', '/legal']
+  
+  const isPublicPath = publicPaths.includes(to.path)
+  const isAuthPath = authPaths.includes(to.path)
+  const isPublicPrefix = publicPrefixes.some(prefix => 
+    to.path === prefix || to.path.startsWith(prefix + '/')
+  )
+  
+  const isPublic = isPublicPath || isAuthPath || isPublicPrefix
+
+  // Redirect to dashboard if already logged in and trying to access auth-only pages
+  if (token.value && isAuthPath) {
+    return navigateTo('/dashboard')
+  }
+
+  // Redirect to login if not logged in and trying to access protected pages
+  // Note: the landing page (/) is now in publicPaths, so it won't redirect to login
+  if (!token.value && !isPublic) {
+    return navigateTo('/login')
   }
 })

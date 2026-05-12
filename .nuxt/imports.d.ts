@@ -30,13 +30,16 @@ export { withCtx, withDirectives, withKeys, withMemo, withModifiers, withScopeId
 export { injectHead, useHead, useSeoMeta, useHeadSafe, useServerHead, useServerSeoMeta, useServerHeadSafe } from '@unhead/vue';
 export { useAuth } from '../composables/useAuth';
 export { useProducts } from '../composables/useProducts';
+export { useConfirmDialog } from '../composables/core/useConfirmDialog';
 export { useCustomToast } from '../composables/core/useCustomToast';
 export { useFirebase } from '../composables/core/useFirebase';
 export { useLoader } from '../composables/core/useLoader';
+export { useChangePassword } from '../composables/modules/auth/useChangePassword';
 export { useFetchUser } from '../composables/modules/auth/useFetchUser';
 export { useLogin } from '../composables/modules/auth/useLogin';
 export { useSignup } from '../composables/modules/auth/useSignup';
 export { useSocialLogin } from '../composables/modules/auth/useSocialLogin';
+export { useUpdateProfile } from '../composables/modules/auth/useUpdateProfile';
 export { useUser } from '../composables/modules/auth/user';
 export { useChatState } from '../composables/modules/chat/useChatState';
 export { useFetchConversations } from '../composables/modules/chat/useFetchConversations';
@@ -53,5 +56,10 @@ export { useFetchCategories } from '../composables/modules/products/useFetchCate
 export { useFetchMyProducts } from '../composables/modules/products/useFetchMyProducts';
 export { useFetchProduct } from '../composables/modules/products/useFetchProduct';
 export { useFetchProducts } from '../composables/modules/products/useFetchProducts';
+export { useUpdateProduct } from '../composables/modules/products/useUpdateProduct';
 export { useUploadImage } from '../composables/modules/products/useUploadImage';
+export { useCreateWithdrawal } from '../composables/modules/withdrawals/useCreateWithdrawal';
+export { useFetchEarningsSummary } from '../composables/modules/withdrawals/useFetchEarningsSummary';
+export { useFetchWithdrawals } from '../composables/modules/withdrawals/useFetchWithdrawals';
+export { useUpdateBankDetails } from '../composables/modules/withdrawals/useUpdateBankDetails';
 export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composables';

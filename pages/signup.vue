@@ -1,12 +1,12 @@
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-white font-['Inter']">
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-white font-sans">
     <div class="w-full max-w-md space-y-10">
       <div class="text-center">
-        <div class="inline-flex w-16 h-16 bg-indigo-600 rounded-2xl items-center justify-center mb-6">
-          <Icon name="ph:storefront-fill" class="text-white text-3xl" />
+        <div class="inline-flex w-16 h-16 bg-black rounded-2xl items-center justify-center mb-6">
+          <Store class="text-white text-3xl" />
         </div>
-        <h1 class="text-4xl font-bold text-dark-900 tracking-tight">Seller Registration</h1>
-        <p class="mt-2 text-dark-500 font-medium">Join our verified campus seller network.</p>
+        <h1 class="text-4xl font-black text-gray-900 tracking-tight">Seller Registration</h1>
+        <p class="mt-2 text-gray-500 font-medium">Join our verified campus seller network.</p>
       </div>
 
       <form @submit.prevent="handleSignup" class="space-y-5">
@@ -48,23 +48,26 @@
           />
         </div>
 
-        <button type="submit" :disabled="loading" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-bold text-lg hover:bg-indigo-700 transition-all border-b-4 border-indigo-900 active:border-b-0 active:translate-y-1 flex justify-center">
-          <template v-if="loading">
-            <Icon name="ph:spinner-bold" class="animate-spin text-2xl" />
-          </template>
+        <button 
+          type="submit" 
+          :disabled="loading" 
+          class="w-full py-4 rounded-2xl bg-black text-white text-base font-bold active:scale-95 transition-all flex justify-center items-center gap-2"
+        >
+          <Loader2 v-if="loading" class="animate-spin w-5 h-5" />
           <template v-else>Register Business</template>
         </button>
       </form>
 
-      <p class="text-center text-sm font-bold text-dark-500">
+      <p class="text-center text-sm font-bold text-gray-500">
         Already selling?
-        <NuxtLink to="/login" class="text-indigo-600 hover:underline">Login to Store</NuxtLink>
+        <NuxtLink to="/login" class="text-black hover:underline">Login to Store</NuxtLink>
       </p>
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { Store, Loader2 } from 'lucide-vue-next'
 import AnimatedInput from '@/components/ui/AnimatedInput.vue'
 import SelectInput from '@/components/ui/SelectInput.vue'
 
@@ -85,13 +88,24 @@ onMounted(async () => {
   await fetchCampuses()
 })
 
+const { showToast } = useCustomToast()
+
 const handleSignup = async () => {
   loading.value = true
   try {
     await signup(form)
-    navigateTo('/')
-  } catch (e) {
-    alert(e.data?.message || 'Signup failed')
+    showToast({
+      title: 'Success',
+      message: 'Account created successfully!',
+      toastType: 'success'
+    })
+    navigateTo('/dashboard')
+  } catch (e: any) {
+    showToast({
+      title: 'Signup Failed',
+      message: e.data?.message || 'Failed to create account. Please check your details.',
+      toastType: 'error'
+    })
   } finally {
     loading.value = false
   }

@@ -8,15 +8,20 @@ export const useSocialLogin = () => {
   const { startLoading, stopLoading } = useLoader();
   const { user, token } = useUser();
 
-  const socialLogin = async (idToken: string) => {
+  const socialLogin = async (idToken: string, role?: string) => {
     loading.value = true;
     startLoading("Connecting social account...");
     try {
-      const res: any = await auth_api.firebaseLogin(idToken);
+      const res: any = await auth_api.firebaseLogin(idToken, role);
       if (res.type !== "ERROR") {
-        user.value = res.data.user;
-        token.value = res.data.token;
-        return res.data;
+        const payload = res?.data?.data || res?.data || res;
+        if (payload.user) {
+          user.value = payload.user;
+        }
+        if (payload.token) {
+          token.value = payload.token;
+        }
+        return payload;
       }
     } finally {
       loading.value = false;

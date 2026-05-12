@@ -2,7 +2,7 @@
   <div class="space-y-12">
     <div class="space-y-4">
       <h1 class="text-5xl font-bold text-dark-900 tracking-tight">Terms of use</h1>
-      <p class="text-dark-400 font-bold tracking-widest text-xs">Agreement for CampusLink sellers</p>
+      <p class="text-dark-400 font-bold  text-xs">Agreement for CampusLink sellers</p>
     </div>
 
     <section class="space-y-6">

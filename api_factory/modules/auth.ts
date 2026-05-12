@@ -10,10 +10,13 @@ export const auth_api = {
   me: () => {
     return GATEWAY_ENDPOINT_WITH_AUTH.get("/auth/me");
   },
-  firebaseLogin: (idToken: string) => {
-    return GATEWAY_ENDPOINT.post("/auth/firebase-login", { idToken });
+  firebaseLogin: (idToken: string, role?: string) => {
+    return GATEWAY_ENDPOINT.post("/auth/firebase-login", { idToken, role });
   },
   updateProfile: (data: any) => {
-    return GATEWAY_ENDPOINT_WITH_AUTH.patch("/auth/profile", data);
+    return GATEWAY_ENDPOINT_WITH_AUTH.patch("/auth/me", data);
+  },
+  changePassword: (data: any) => {
+    return GATEWAY_ENDPOINT_WITH_AUTH.patch("/auth/change-password", data);
   },
 };

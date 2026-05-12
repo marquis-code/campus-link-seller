@@ -1,5 +1,12 @@
 <template>
-  <NuxtPage />
+  <div>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+    <ToastContainer />
+    <ConfirmModal />
+    <ChatWidget />
+  </div>
 </template>
 
 <script setup>
@@ -12,6 +19,6 @@ onMounted(() => {
 
 <style>
 body {
-    font-family: 'Onest', sans-serif;
+    font-family: 'Inter', 'Onest', sans-serif;
 }
 </style>

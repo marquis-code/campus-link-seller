@@ -2,7 +2,7 @@
   <div class="space-y-12">
     <div class="space-y-4">
       <h1 class="text-5xl font-bold text-dark-900 tracking-tight">Seller policy</h1>
-      <p class="text-dark-400 font-bold tracking-widest text-xs">Last updated: May 2024</p>
+      <p class="text-dark-400 font-bold  text-xs">Last updated: May 2024</p>
     </div>
 
     <section class="space-y-6">

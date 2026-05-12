@@ -8,14 +8,16 @@ export const useDeleteProduct = () => {
   const { showToast } = useCustomToast();
 
   const deleteProduct = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this product?")) return;
-    
     loading.value = true;
     startLoading("Deleting product...");
     try {
       const res: any = await products_api.deleteProduct(id);
       if (res.type !== "ERROR") {
-        showToast("Product deleted successfully!", "success");
+        showToast({
+          title: "Success",
+          message: "Product deleted successfully!",
+          toastType: "success"
+        });
         return true;
       }
     } finally {

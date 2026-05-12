@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
-    "dev": "NUXT_VITE_NODE_OPTIONS='{\"socketPath\":\"/tmp/nuxt-seller.sock\"}' nuxt dev",
+    "dev": "NUXT_VITE_NODE_OPTIONS='{\"socketPath\":\"/tmp/nuxt-seller.sock\"}' nuxt dev --port 3001",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"

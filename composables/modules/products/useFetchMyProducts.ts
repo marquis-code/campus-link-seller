@@ -12,7 +12,7 @@ export const useFetchMyProducts = () => {
     try {
       const res: any = await products_api.getMyProducts();
       if (res.type !== "ERROR") {
-        products.value = res.data;
+        products.value = res?.data?.products || [];
         return res.data;
       }
     } finally {

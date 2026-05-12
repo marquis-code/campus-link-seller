@@ -7,7 +7,8 @@ export const useProducts = () => {
   const { categories, fetchCategories } = useFetchCategories();
   const { campuses, fetchCampuses } = useFetchCampuses();
   const { addProduct, loading: addLoading } = useAddProduct();
-  const { uploadImage, loading: uploadLoading } = useUploadImage();
+  const { updateProduct, loading: updateLoading } = useUpdateProduct();
+  const { uploadImage, uploadMultipleImages, uploadAvatar, loading: uploadLoading } = useUploadImage();
   const { deleteProduct, loading: deleteLoading } = useDeleteProduct();
 
   return {
@@ -22,13 +23,17 @@ export const useProducts = () => {
     fetchCategories,
     fetchCampuses,
     addProduct,
+    updateProduct,
     uploadImage,
+    uploadMultipleImages,
+    uploadAvatar,
     deleteProduct,
     loading: computed(() => 
       fetchLoading.value || 
       detailLoading.value || 
       myLoading.value || 
       addLoading.value || 
+      updateLoading.value ||
       uploadLoading.value || 
       deleteLoading.value
     ),

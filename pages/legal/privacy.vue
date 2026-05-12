@@ -2,7 +2,7 @@
   <div class="space-y-12">
     <div class="space-y-4">
       <h1 class="text-5xl font-bold text-dark-900 tracking-tight">Privacy shield</h1>
-      <p class="text-dark-400 font-bold tracking-widest text-xs">Protecting your data across campuses</p>
+      <p class="text-dark-400 font-bold  text-xs">Protecting your data across campuses</p>
     </div>
 
     <section class="space-y-6">

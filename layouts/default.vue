@@ -1,70 +1,243 @@
 <template>
-  <div class="min-h-screen bg-dark-50 flex">
+  <div class="min-h-screen bg-gray-50">
     <!-- Desktop Sidebar -->
-    <aside class="hidden md:flex w-72 bg-white border-r border-dark-100 flex-col h-screen sticky top-0">
-      <div class="p-8">
-        <h1 class="text-2xl font-black text-primary-600 tracking-tight">CAMPUSLINK</h1>
-        <p class="text-[10px] font-black text-dark-400 uppercase tracking-widest mt-1">Seller Dashboard</p>
+    <aside class="fixed top-0 left-0 h-full w-64 bg-white border-r border-gray-200 z-50 hidden lg:flex flex-col">
+      <!-- Logo -->
+      <div class="h-20 px-8 flex items-center border-b border-gray-100">
+        <NuxtLink to="/dashboard" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Store class="text-white w-5 h-5" />
+          </div>
+          <div class="flex flex-col">
+            <span class="text-base font-black text-gray-900 tracking-tight leading-none">SellerHub</span>
+            <span class="text-[10px] font-bold text-gray-400 mt-1">CampusLink</span>
+          </div>
+        </NuxtLink>
       </div>
 
-      <nav class="flex-1 px-4 space-y-2">
-        <NuxtLink v-for="item in navItems" :key="item.to" :to="item.to" class="flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold transition-all" :class="route.path === item.to ? 'bg-primary-50 text-primary-600 shadow-sm shadow-primary-500/5' : 'text-dark-500 hover:bg-dark-50'">
-          <Icon :name="item.icon" class="text-2xl" />
-          {{ item.name }}
+      <!-- Navigation -->
+      <nav class="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
+        <p class="px-4 mb-4 text-[10px] font-bold text-gray-400 tracking-[0.2em]">Management</p>
+        <NuxtLink 
+          v-for="item in navItems" 
+          :key="item.to" 
+          :to="item.to" 
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all group" 
+          :class="isActive(item.to) 
+            ? 'bg-black text-white' 
+            : 'text-gray-500 hover:bg-gray-100 hover:text-gray-900'"
+        >
+          <component :is="item.icon" class="w-5 h-5 transition-transform group-hover:scale-110" />
+          <span>{{ item.name }}</span>
         </NuxtLink>
       </nav>
 
-      <div class="p-4 border-t border-dark-100">
-        <button @click="logout" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-red-500 hover:bg-red-50 transition-all">
-          <Icon name="ph:power-bold" class="text-2xl" />
-          Logout
+      <!-- Bottom User Section -->
+      <div class="p-4 border-t border-gray-100">
+        <button 
+          @click="logout" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-red-500 hover:bg-red-50 transition-all group"
+        >
+          <LogOut class="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          <span>Sign Out</span>
         </button>
       </div>
     </aside>
 
-    <!-- Mobile Header -->
-    <header class="md:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-dark-100 px-6 flex items-center justify-between z-50">
-      <h1 class="text-xl font-black text-primary-600 tracking-tight">CAMPUSLINK</h1>
-      <button @click="showMobileMenu = !showMobileMenu" class="w-10 h-10 flex items-center justify-center rounded-xl bg-dark-50">
-        <Icon :name="showMobileMenu ? 'ph:x-bold' : 'ph:list-bold'" class="text-xl" />
-      </button>
-    </header>
+    <!-- Main Content Wrapper -->
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-20 bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 px-6 lg:px-10 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button @click="showMobileMenu = true" class="lg:hidden w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50">
+            <Menu class="w-5 h-5" />
+          </button>
+          <div class="flex flex-col">
+            <h2 class="text-sm font-black text-gray-900">{{ currentPageTitle }}</h2>
+            <p class="text-[10px] text-gray-400 font-bold mt-0.5">Welcome back, {{ user?.name?.split(' ')[0] }}</p>
+          </div>
+        </div>
 
-    <!-- Mobile Menu Overlay -->
-    <transition enter-active-class="transition duration-200 ease-out" enter-from-class="opacity-0 -translate-y-4" enter-to-class="opacity-100 translate-y-0" leave-active-class="transition duration-150 ease-in" leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-4">
-      <div v-if="showMobileMenu" class="md:hidden fixed inset-0 top-16 bg-white z-40 p-6 flex flex-col">
-        <nav class="flex-1 space-y-4">
-          <NuxtLink v-for="item in navItems" :key="item.to" :to="item.to" @click="showMobileMenu = false" class="flex items-center gap-4 px-6 py-4 rounded-2xl font-bold text-lg" :class="route.path === item.to ? 'bg-primary-50 text-primary-600' : 'text-dark-500'">
-            <Icon :name="item.icon" class="text-2xl" />
-            {{ item.name }}
-          </NuxtLink>
-        </nav>
-        <button @click="logout" class="flex items-center gap-4 px-6 py-4 rounded-2xl font-bold text-lg text-red-500 bg-red-50 mt-4">
-          <Icon name="ph:power-bold" class="text-2xl" />
-          Logout
-        </button>
+        <div class="flex items-center gap-6">
+          <!-- Campus Badge -->
+          <div class="hidden md:flex items-center gap-2.5 px-4 py-2 rounded-xl bg-gray-50 border border-gray-100">
+            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+            <span class="text-xs font-bold text-gray-600 tracking-tight">{{ currentCampus || 'Campus' }}</span>
+          </div>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-4 pl-6 border-l border-gray-100">
+            <div class="hidden sm:block text-right">
+              <p class="text-sm font-black text-gray-900 leading-none">{{ user?.name || 'Seller' }}</p>
+              <p class="text-[10px] text-gray-400 font-bold mt-1">Store Manager</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-gray-100 border border-gray-200 overflow-hidden">
+              <img 
+                :src="user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || 'Seller'}`" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-6 lg:p-10">
+        <slot />
+      </main>
+    </div>
+
+    <!-- Mobile Menu -->
+    <transition name="fade">
+      <div v-if="showMobileMenu" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 lg:hidden" @click="showMobileMenu = false">
+        <transition name="slide">
+          <aside v-if="showMobileMenu" class="absolute left-0 top-0 w-80 h-full bg-white flex flex-col shadow-2xl" @click.stop>
+            <div class="h-20 px-8 flex items-center justify-between border-b border-gray-100">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-black rounded-xl flex items-center justify-center">
+                  <Store class="text-white w-5 h-5" />
+                </div>
+                <span class="text-base font-black text-gray-900 tracking-tight">SellerHub</span>
+              </div>
+              <button @click="showMobileMenu = false" class="w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-50">
+                <X class="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav class="flex-1 px-4 py-8 space-y-2">
+              <NuxtLink 
+                v-for="item in navItems" 
+                :key="item.to" 
+                :to="item.to" 
+                @click="showMobileMenu = false"
+                class="flex items-center gap-3 px-4 py-4 rounded-xl text-sm font-bold transition-all" 
+                :class="isActive(item.to) 
+                  ? 'bg-black text-white' 
+                  : 'text-gray-500 hover:bg-gray-100'"
+              >
+                <component :is="item.icon" class="w-5 h-5" />
+                <span>{{ item.name }}</span>
+              </NuxtLink>
+            </nav>
+
+            <div class="p-6 border-t border-gray-100">
+              <button @click="logout" class="w-full flex items-center gap-3 px-4 py-4 rounded-xl text-sm font-bold text-red-500 hover:bg-red-50 transition-all">
+                <LogOut class="w-5 h-5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </aside>
+        </transition>
       </div>
     </transition>
 
-    <!-- Main Content -->
-    <main class="flex-1 pt-20 md:pt-8 px-6 md:px-12 pb-12 overflow-x-hidden">
-      <div class="max-w-6xl mx-auto">
-        <slot />
-        <ChatWidget />
-      </div>
-    </main>
+    <ChatWidget />
   </div>
 </template>
 
 <script setup>
+import { 
+  LayoutDashboard, 
+  ShoppingCart, 
+  Package, 
+  TrendingUp, 
+  Wallet, 
+  UserCircle, 
+  Store, 
+  LogOut, 
+  Menu, 
+  X,
+  MessageSquare
+} from 'lucide-vue-next'
+
 const route = useRoute()
-const { logOut: logout } = useUser()
+const { user, logOut: logoutUser } = useUser()
 const showMobileMenu = ref(false)
 
 const navItems = [
-  { name: 'Dashboard', to: '/dashboard', icon: 'ph:layout-duotone' },
-  { name: 'Orders', to: '/dashboard/orders', icon: 'ph:shopping-cart-duotone' },
-  { name: 'Products', to: '/dashboard/products', icon: 'ph:package-duotone' },
-  { name: 'Profile', to: '/dashboard/profile', icon: 'ph:user-circle-duotone' },
+  { name: 'Overview', to: '/dashboard', icon: LayoutDashboard },
+  { name: 'Orders', to: '/dashboard/orders', icon: ShoppingCart },
+  { name: 'Products', to: '/dashboard/products', icon: Package },
+  { name: 'Analytics', to: '/dashboard/analytics', icon: TrendingUp },
+  { name: 'Payouts', to: '/dashboard/payouts', icon: Wallet },
+  { name: 'Profile', to: '/dashboard/profile', icon: UserCircle },
+  { name: 'Support Hub', to: '/dashboard/support', icon: MessageSquare },
 ]
+
+const isActive = (path) => {
+  if (path === '/dashboard') return route.path === '/dashboard'
+  return route.path.startsWith(path)
+}
+
+const currentPageTitle = computed(() => {
+  const activeItem = navItems.find(item => isActive(item.to))
+  return activeItem ? activeItem.name : 'Dashboard'
+})
+
+const currentCampus = computed(() => user.value?.campus?.name)
+
+const { confirm } = useConfirmDialog()
+
+const logout = async () => {
+  const confirmed = await confirm({
+    title: 'Confirm Sign Out',
+    message: 'Are you sure you want to sign out? You will need to log back in to manage your store.',
+    confirmText: 'Sign out',
+    cancelText: 'Stay logged in',
+    variant: 'danger'
+  })
+
+  if (confirmed) {
+    logoutUser()
+  }
+}
 </script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+body {
+  background-color: #f9fafb;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.15s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active, .slide-leave-active {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.slide-enter-from, .slide-leave-to {
+  transform: translateX(-100%);
+}
+
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+</style>
